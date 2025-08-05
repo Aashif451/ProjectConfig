@@ -1,0 +1,23 @@
+package com.gof.angular.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.gof.angular.model.OrderItem;
+import com.gof.angular.repository.OrderItemRepository;
+
+@Service
+public class OrderItemServiceImplementation implements OrderItemService{
+
+	
+	@Autowired
+	private OrderItemRepository orderItemRepository;
+	
+	@Override
+	public OrderItem createOrderItem(OrderItem orderItem) {
+		
+		return orderItemRepository.save(orderItem);
+		
+	}
+
+}
